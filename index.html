@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت مالی</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="مالی من">
+    <link rel="apple-touch-icon" href="icon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- صفحه خانه -->
+    <div id="page-home" class="page active">
+        <div class="header">
+            <h1>💰 مالی من</h1>
+        </div>
+        <div class="summary-cards">
+            <div class="card income-card">
+                <span class="card-label">درآمد</span>
+                <span class="card-amount" id="total-income">۰ تومان</span>
+            </div>
+            <div class="card expense-card">
+                <span class="card-label">هزینه</span>
+                <span class="card-amount" id="total-expense">۰ تومان</span>
+            </div>
+            <div class="card balance-card">
+                <span class="card-label">خالص</span>
+                <span class="card-amount" id="net-balance">۰ تومان</span>
+            </div>
+        </div>
+        <div class="recent-section">
+            <h2>تراکنش‌های اخیر</h2>
+            <div id="recent-list"></div>
+        </div>
+        <div class="bottom-nav">
+            <button onclick="showPage('home')" class="nav-btn active">🏠 خانه</button>
+            <button onclick="showPage('add')" class="nav-btn add-btn">➕ ثبت</button>
+            <button onclick="showPage('list')" class="nav-btn">📋 همه</button>
+        </div>
+    </div>
+
+    <!-- صفحه ثبت تراکنش -->
+    <div id="page-add" class="page">
+        <div class="header">
+            <h1>ثبت تراکنش</h1>
+        </div>
+        <div class="form-container">
+            <div class="type-toggle">
+                <button id="btn-income" onclick="setType('income')" class="toggle-btn active">درآمد</button>
+                <button id="btn-expense" onclick="setType('expense')" class="toggle-btn">هزینه</button>
+            </div>
+            <div class="form-group">
+                <label>مبلغ (تومان)</label>
+                <input type="number" id="amount" placeholder="مثال: 500000" inputmode="numeric">
+            </div>
+            <div class="form-group">
+                <label>توضیح</label>
+                <input type="text" id="description" placeholder="مثال: حقوق ماهانه">
+            </div>
+            <div class="form-group">
+                <label>تاریخ</label>
+                <input type="date" id="date">
+            </div>
+            <button onclick="confirmTransaction()" class="submit-btn">بررسی و تأیید</button>
+        </div>
+        <div class="bottom-nav">
+            <button onclick="showPage('home')" class="nav-btn">🏠 خانه</button>
+            <button onclick="showPage('add')" class="nav-btn active add-btn">➕ ثبت</button>
+            <button onclick="showPage('list')" class="nav-btn">📋 همه</button>
+        </div>
+    </div>
+
+    <!-- صفحه همه تراکنش
